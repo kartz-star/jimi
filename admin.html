@@ -1,0 +1,288 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - DIGISTORE24</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-shell">
+        <header class="admin-header">
+            <h1>Admin Panel</h1>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </header>
+
+        <section class="admin-content">
+            <div class="user-list">
+                <h2>User Management</h2>
+                <div class="search-bar">
+                    <input id="userSearch" type="search" placeholder="Search users by name, email or date">
+                </div>
+                <div class="status-summary">
+                    <span id="activeCount">Active: 0</span>
+                    <span id="offlineCount">Offline: 0</span>
+                </div>
+                <div id="userList"></div>
+            </div>
+
+            <div class="admin-actions">
+                <h2>Actions</h2>
+                <div class="action-section">
+                    <h3>Login as User (Training)</h3>
+                    <select id="userSelect">
+                        <option value="">Select User</option>
+                    </select>
+                    <button id="loginAsUserBtn">Login as Selected User</button>
+                </div>
+
+                <div class="action-section">
+                    <h3>Change Admin Password</h3>
+                    <label class="input-field">
+                        <span>New Password</span>
+                        <input type="password" id="newAdminPassword" placeholder="Enter new password">
+                    </label>
+                    <button id="updatePasswordBtn">Update Password</button>
+                </div>
+
+                <div class="action-section">
+                    <h3>Create Client Account</h3>
+                    <label class="input-field">
+                        <span>Username</span>
+                        <input type="text" id="newClientUsername" placeholder="Enter username">
+                    </label>
+                    <label class="input-field">
+                        <span>Email</span>
+                        <input type="email" id="newClientEmail" placeholder="Enter email">
+                    </label>
+                    <label class="input-field">
+                        <span>Password</span>
+                        <input type="password" id="newClientPassword" placeholder="Enter password">
+                    </label>
+                    <label class="input-field">
+                        <span>Initial Balance (USDT)</span>
+                        <input type="number" id="newClientBalance" placeholder="Enter initial balance" value="65" min="0" step="0.01">
+                    </label>
+                    <button id="createClientBtn">Create Account</button>
+                </div>
+
+                <div class="action-section">
+                    <h3>Generate Invitation Code</h3>
+                    <p>Generate a new invitation code that can be shared with users.</p>
+                    <button id="generateCodeBtn">Generate Code</button>
+                    <div id="generatedCode" class="generated-code"></div>
+                </div>
+
+                <div class="action-section">
+                    <h3>Send Message to User</h3>
+                    <select id="messageUserSelect">
+                        <option value="">Select User</option>
+                    </select>
+                    <textarea id="messageText" placeholder="Type a message to send"></textarea>
+                    <button id="sendMessageBtn">Send Message</button>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Protect admin page
+        if (!isAuthenticated() || getCurrentUser() !== 'admin') {
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadUserList();
+            loadUserSelect();
+
+            const userSearchInput = document.getElementById('userSearch');
+            if (userSearchInput) {
+                userSearchInput.addEventListener('input', () => {
+                    loadUserList(userSearchInput.value.trim());
+                });
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                logout();
+            });
+
+            document.getElementById('loginAsUserBtn').addEventListener('click', () => {
+                const selectedUser = document.getElementById('userSelect').value;
+                if (selectedUser) {
+                    sessionStorage.setItem('authenticated', 'true');
+                    sessionStorage.setItem('currentUser', selectedUser);
+                    sessionStorage.setItem('adminMode', 'true');
+                    window.location.href = 'home.html';
+                }
+            });
+
+            document.getElementById('updatePasswordBtn').addEventListener('click', () => {
+                const newPassword = document.getElementById('newAdminPassword').value.trim();
+                if (newPassword) {
+                    updateAdminPassword(newPassword);
+                    alert('Admin password updated successfully!');
+                    document.getElementById('newAdminPassword').value = '';
+                } else {
+                    alert('Please enter a new password');
+                }
+            });
+
+            document.getElementById('createClientBtn').addEventListener('click', () => {
+                const username = document.getElementById('newClientUsername').value.trim();
+                const email = document.getElementById('newClientEmail').value.trim();
+                const password = document.getElementById('newClientPassword').value.trim();
+                const balance = parseFloat(document.getElementById('newClientBalance').value) || 65;
+
+                if (!username || !email || !password) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+
+                const result = createClientAccount(username, email, password, balance);
+                if (result.success) {
+                    alert(result.message);
+                    document.getElementById('newClientUsername').value = '';
+                    document.getElementById('newClientEmail').value = '';
+                    document.getElementById('newClientPassword').value = '';
+                    document.getElementById('newClientBalance').value = '65';
+                    loadUserList();
+                    loadUserSelect();
+                } else {
+                    alert('Error: ' + result.message);
+                }
+            });
+
+            document.getElementById('generateCodeBtn').addEventListener('click', () => {
+                const newCode = createInvitationCode(getCurrentUser());
+                const generatedCodeEl = document.getElementById('generatedCode');
+                generatedCodeEl.textContent = `Generated Invitation Code: ${newCode}`;
+                generatedCodeEl.style.padding = '12px';
+                generatedCodeEl.style.marginTop = '12px';
+                generatedCodeEl.style.borderRadius = '10px';
+                generatedCodeEl.style.background = 'rgba(99, 102, 241, 0.1)';
+                generatedCodeEl.style.color = '#3730a3';
+            });
+
+            const sendMessageBtn = document.getElementById('sendMessageBtn');
+            if (sendMessageBtn) {
+                sendMessageBtn.addEventListener('click', () => {
+                    const selectedUser = document.getElementById('messageUserSelect').value;
+                    const messageText = document.getElementById('messageText').value.trim();
+                    if (!selectedUser || !messageText) {
+                        alert('Please select a user and enter a message.');
+                        return;
+                    }
+                    addUserMessage(selectedUser, messageText, 'admin');
+                    document.getElementById('messageText').value = '';
+                    alert(`Message sent to ${selectedUser}`);
+                });
+            }
+        });
+
+        function loadUserList(searchTerm = '') {
+            const users = getAllUsers();
+            const userListDiv = document.getElementById('userList');
+            userListDiv.innerHTML = '';
+            const normalizedTerm = searchTerm.toLowerCase();
+            const allUsernames = Object.keys(users).filter(username => username !== 'admin');
+            const activeCount = allUsernames.filter(username => getUserStatus(username).status === 'online').length;
+            const offlineCount = allUsernames.length - activeCount;
+            document.getElementById('activeCount').textContent = `Active: ${activeCount}`;
+            document.getElementById('offlineCount').textContent = `Offline: ${offlineCount}`;
+
+            allUsernames
+                .filter(username => {
+                    if (!normalizedTerm) return true;
+                    const userData = users[username] || {};
+                    return username.toLowerCase().includes(normalizedTerm)
+                        || (userData.email || '').toLowerCase().includes(normalizedTerm)
+                        || (userData.createdAt || '').toLowerCase().includes(normalizedTerm);
+                })
+                .forEach(username => {
+                    const wallet = getUserWallet(username);
+                    const userData = users[username] || {};
+                    const createdAt = userData.createdAt || 'Unknown';
+                    const status = getUserStatus(username);
+                    const isOnline = status.status === 'online';
+                    const lastSeen = status.lastSeen ? new Date(status.lastSeen).toLocaleString() : 'Never';
+                    const userDiv = document.createElement('div');
+                    userDiv.className = 'user-item';
+                    userDiv.innerHTML = `
+                        <h3>${username}</h3>
+                        <p>Email: ${userData.email || 'N/A'}</p>
+                        <p>Created: ${createdAt}</p>
+                        <p>Status: <span class="status-badge ${isOnline ? 'online' : 'offline'}">${isOnline ? 'Online' : 'Offline'}</span></p>
+                        <p>Last Seen: ${lastSeen}</p>
+                        <p>Balance: ${wallet.balance.toFixed(2)} USDT</p>
+                        <div class="user-actions">
+                            <input type="number" id="deposit-${username}" placeholder="Amount" min="0" step="0.01">
+                            <button onclick="addDepositToUser('${username}')">Add Deposit</button>
+                            <input type="number" id="withdraw-${username}" placeholder="Amount" min="0" step="0.01">
+                            <button onclick="addWithdrawalToUser('${username}')">Add Withdrawal</button>
+                        </div>
+                    `;
+                    userListDiv.appendChild(userDiv);
+                });
+        }
+
+        function loadUserSelect() {
+            const users = getAllUsers();
+            const select = document.getElementById('userSelect');
+            select.innerHTML = '<option value="">Select User</option>';
+
+            Object.keys(users).filter(username => username !== 'admin').forEach(username => {
+                const option = document.createElement('option');
+                option.value = username;
+                option.textContent = username;
+                select.appendChild(option);
+            });
+            const messageSelect = document.getElementById('messageUserSelect');
+            if (messageSelect) {
+                messageSelect.innerHTML = '<option value="">Select User</option>';
+                Object.keys(users).filter(username => username !== 'admin').forEach(username => {
+                    const option = document.createElement('option');
+                    option.value = username;
+                    option.textContent = username;
+                    messageSelect.appendChild(option);
+                });
+            }
+        }
+
+        function addDepositToUser(username) {
+            const amount = parseFloat(document.getElementById(`deposit-${username}`).value);
+            if (amount > 0) {
+                addDeposit(username, amount);
+                loadUserList();
+                document.getElementById(`deposit-${username}`).value = '';
+                alert(`Added ${amount} USDT deposit to ${username}`);
+            }
+        }
+
+        function addWithdrawalToUser(username) {
+            const amount = parseFloat(document.getElementById(`withdraw-${username}`).value);
+            if (amount > 0) {
+                const wallet = getUserWallet(username);
+                if (wallet.balance >= amount) {
+                    const withdrawal = {
+                        id: 'TXN' + Date.now(),
+                        amount: amount,
+                        date: new Date().toLocaleString(),
+                        status: 'completed'
+                    };
+                    wallet.withdrawals.push(withdrawal);
+                    wallet.balance -= amount;
+                    updateUserWallet(username, wallet);
+                    loadUserList();
+                    document.getElementById(`withdraw-${username}`).value = '';
+                    alert(`Processed ${amount} USDT withdrawal for ${username}`);
+                } else {
+                    alert('Insufficient balance');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

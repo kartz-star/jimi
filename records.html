@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGISTORE24 Records</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="records.css">
+</head>
+<body>
+    <div class="records-shell">
+        <header class="records-header">
+            <a href="home.html" class="back-btn">← Home</a>
+            <h1>Records</h1>
+            <a href="profile.html" class="profile-icon">👤</a>
+        </header>
+
+        <section class="records-summary">
+            <div class="summary-card">
+                <p>Total Transactions & Tasks</p>
+                <strong id="totalTransactions">0</strong>
+            </div>
+            <div class="summary-card">
+                <p>Total Profit</p>
+                <strong id="totalProfit">0.00 USDT</strong>
+            </div>
+            <div class="summary-card">
+                <p>Tasks earnings</p>
+                <strong id="totalDeposits">0.00 USDT</strong>
+            </div>
+            <div class="summary-card">
+                <p>Total Withdrawn</p>
+                <strong id="totalWithdrawals">0.00 USDT</strong>
+            </div>
+            <div class="summary-card">
+                <p> Current Balance</p>
+                <strong id="recordsBalance">0.00 USDT</strong>
+            </div>
+        </section>
+
+        <section class="records-list">
+            <div id="recordsList" class="records-list-items">
+                <p class="records-note">Loading transaction records...</p>
+            </div>
+        </section>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="starting.html" class="nav-link">Starting</a>
+        <a href="records.html" class="nav-link active">Records</a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="records.js"></script>
+</body>
+</html>

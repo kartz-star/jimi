@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGISTORE24 Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <div class="home-shell">
+        <header class="home-header">
+            <div class="top-brand">
+                <div class="brand-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="brand-copy">
+                    <p class="welcome-label">Welcome to</p>
+                    <h1>DIGISTORE24</h1>
+                </div>
+            </div>
+            <a href="profile.html" class="profile-icon">👤</a>
+        </header>
+
+        <section class="hero-card">
+            <div class="hero-video">
+                <video autoplay muted loop playsinline src="images/2.mp4"></video>
+            </div>
+            <div class="hero-footer">
+                <span class="hero-tag">Operating</span>
+            </div>
+        </section>
+
+        <section class="action-card">
+            <div class="action-banner">
+                <div class="banner-logo">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="banner-text">DIGISTORE24</span>
+                </div>
+                <div class="banner-avatar"></div>
+            </div>
+            <div class="feature-grid">
+                <a href="https://wa.me/256700234726" class="feature-item">Service</a>
+                <a href="events.html" class="feature-item">Event</a>
+                <a href="withdraw.html" class="feature-item">Withdraw</a>
+                <a href="deposit.html" class="feature-item">Deposit</a>
+                <a href="terms.html" class="feature-item">T & C</a>
+                <a href="#" class="feature-item">Certificate</a>
+                <a href="#" class="feature-item">FAQs</a>
+                <a href="https://wa.me/256700234726" class="feature-item">About</a>
+            </div>
+        </section>
+
+        <section class="vip-section">
+            <div class="vip-header">
+                <h2>VIP Levels</h2>
+                <a href="vip-levels.html">View More →</a>
+            </div>
+            <div class="vip-grid">
+                <div class="vip-card vip-1">
+                    <span class="vip-badge">VIP1</span>
+                    <strong>100.00 USDT</strong>
+                    <p>Profit per transaction 0.50% tasks contains 40 each order</p>
+                </div>
+                <div class="vip-card vip-2">
+                    <span class="vip-badge">VIP2</span>
+                    <strong>500.00 USDT</strong>
+                    <p>Profit per transaction 1.00% tasks contains 45 each order</p>
+                </div>
+                <div class="vip-card vip-3">
+                    <span class="vip-badge">VIP3</span>
+                    <strong>1500.00 USDT</strong>
+                    <p>Profit per transaction 1.50% tasks contains 50 each order</p>
+                </div>
+                <div class="vip-card vip-4">
+                    <span class="vip-badge">VIP4</span>
+                    <strong>5000.00 USDT</strong>
+                    <p>Profit per transaction 2.00% tasks contains 55 each order</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-link active">Home</a>
+        <a href="starting.html" class="nav-link">Starting</a>
+        <a href="records.html" class="nav-link">Records</a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script>
+        // Protect this page
+        requireAuth();
+
+        // Update welcome message with username
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = getCurrentUser();
+            if (currentUser) {
+                const welcomeLabel = document.querySelector('.welcome-label');
+                if (welcomeLabel) {
+                    welcomeLabel.textContent = 'Welcome, ' + currentUser;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

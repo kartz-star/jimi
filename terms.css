@@ -1,0 +1,189 @@
+:root {
+    --page-bg: #eef3ff;
+    --surface: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --accent-purple: #6366f1;
+    --accent-blue: #4f46e5;
+    --border: rgba(15, 23, 42, 0.08);
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, rgba(99, 102, 241, 0.18), transparent 28%),
+                linear-gradient(180deg, #eef3ff 0%, #f8fbfc 100%);
+}
+
+.terms-shell {
+    width: min(100%, 375px);
+    margin: 0 auto;
+    padding: 0 0 100px;
+    background: transparent;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.terms-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.terms-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--accent-blue);
+    flex: 1;
+    text-align: center;
+}
+
+.back-btn {
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.profile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.terms-content {
+    padding: 20px;
+    display: grid;
+    gap: 16px;
+}
+
+.terms-section {
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.terms-section h2 {
+    margin: 0 0 16px;
+    font-size: 1.1rem;
+    color: var(--accent-blue);
+    font-weight: 700;
+}
+
+.terms-section h3 {
+    margin: 16px 0 12px;
+    font-size: 1rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.terms-section p {
+    margin: 0 0 16px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.terms-section p:last-child {
+    margin-bottom: 0;
+}
+
+.terms-section ul {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.terms-section li {
+    margin-bottom: 10px;
+}
+
+.terms-section li:last-child {
+    margin-bottom: 0;
+}
+
+.terms-section strong {
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+
+.withdrawal-limits,
+.commission-rates {
+    background: rgba(99, 102, 241, 0.05);
+    border-left: 4px solid var(--accent-blue);
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+}
+
+.withdrawal-limits h3,
+.commission-rates h3 {
+    margin-top: 0;
+}
+
+.withdrawal-limits ul,
+.commission-rates ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.note {
+    background: rgba(239, 68, 68, 0.08);
+    border-left: 4px solid #ef4444;
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+}
+
+.note strong {
+    color: #dc2626;
+}
+
+.acceptance-notice {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(123, 58, 237, 0.1));
+    border-radius: 24px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.acceptance-notice p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 480px) {
+    .terms-header h1 {
+        font-size: 1.3rem;
+    }
+
+    .terms-section {
+        padding: 18px;
+    }
+
+    .terms-section h2 {
+        font-size: 1rem;
+    }
+
+    .terms-content {
+        padding: 14px;
+    }
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGISTORE24 Task</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="starting.css">
+    <style>
+        body {
+            background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.18), transparent 30%),
+                        linear-gradient(180deg, #eef2ff 0%, #f8fafc 100%);
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: #111827;
+        }
+        .starting-shell {
+            background: rgba(255, 255, 255, 0.96);
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 20px 18px 90px;
+            min-height: 100vh;
+            box-shadow: 0 32px 80px rgba(15, 23, 42, 0.08);
+            border-radius: 28px;
+        }
+        .task-panel {
+            background: #ffffff;
+            border: 1px solid rgba(99, 102, 241, 0.12);
+            border-radius: 28px;
+            padding: 24px;
+            margin-top: 20px;
+            box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.04);
+        }
+        .task-header h1 {
+            margin: 0 0 8px;
+            font-size: 1.55rem;
+            letter-spacing: -0.03em;
+        }
+        .task-header p {
+            margin: 0;
+            color: #6b7280;
+            font-weight: 600;
+        }
+        .notice-footer {
+            margin-top: 16px;
+            color: #4f46e5;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+        .task-modal-card {
+            max-width: 480px;
+            width: 100%;
+            padding: 28px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid rgba(99, 102, 241, 0.16);
+            border-radius: 28px;
+        }
+        .task-card-preview {
+            grid-template-columns: 150px 1fr;
+            gap: 20px;
+        }
+        .task-card-preview img {
+            border-radius: 22px;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12);
+        }
+        .modal-close {
+            background: rgba(79, 70, 229, 0.08);
+            color: #4338ca;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .modal-close:hover {
+            transform: scale(1.05);
+            background: rgba(79, 70, 229, 0.16);
+        }
+        .modal-submit-btn {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .modal-submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 30px rgba(99, 102, 241, 0.18);
+        }
+        .task-rating {
+            color: #f59e0b;
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="starting-shell">
+        <header class="starting-header">
+            <div class="profile-card">
+                <div class="avatar">GD</div>
+                <div>
+                    <p class="profile-hello">Hi, User</p>
+                    <p class="profile-subtitle">Task Launch</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="profile.html" class="profile-icon">👤</a>
+                <span class="vip-pill">VIP I</span>
+            </div>
+        </header>
+
+        <section class="task-panel">
+            <div class="task-header">
+                <div>
+                    <h1>Task Session</h1>
+                    <p class="task-progress">0 / 40</p>
+                </div>
+            </div>
+            <p class="notice-footer">The task modal opens automatically. After submit, this page will redirect back to Starting.</p>
+        </section>
+    </div>
+
+    <div id="taskModal" class="task-modal hidden">
+        <div class="task-modal-card">
+            <button id="closeTaskModal" class="modal-close">×</button>
+            <div class="task-card-preview">
+                <img id="modalTaskImage" src="images/gadget.webp" alt="Task image">
+                <div class="task-card-details">
+                    <h2 id="modalTaskTitle">Special Wholesale OPP...</h2>
+                    <p class="task-amount">USDT <span id="modalTaskAmount">25.00</span></p>
+                    <div class="task-rating">★★★★★</div>
+                </div>
+            </div>
+            <div class="task-meta-row">
+                <div>
+                    <p>Total Amount</p>
+                    <strong>USDT <span id="modalTaskTotal">25.00</span></strong>
+                </div>
+                <div>
+                    <p>Commission</p>
+                    <strong>USDT <span id="modalTaskCommission">0.12</span></strong>
+                </div>
+            </div>
+            <div class="task-meta-row">
+                <div>
+                    <p>Created At</p>
+                    <strong id="modalTaskCreated">Apr 17, 2026, 01:21 PM</strong>
+                </div>
+                <div>
+                    <p>Task Code</p>
+                    <strong id="modalTaskCode">B1A04831957F30406918</strong>
+                </div>
+            </div>
+            <button id="submitTaskBtn" class="modal-submit-btn">Submit</button>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="starting.html" class="nav-link">Starting</a>
+        <a href="records.html" class="nav-link">Records</a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script>
+        requireAuth();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = getCurrentUser();
+            const profileHello = document.querySelector('.profile-hello');
+            const taskProgressLabel = document.querySelector('.task-progress');
+            const taskModal = document.getElementById('taskModal');
+            const modalTaskImage = document.getElementById('modalTaskImage');
+            const modalTaskTitle = document.getElementById('modalTaskTitle');
+            const modalTaskAmount = document.getElementById('modalTaskAmount');
+            const modalTaskTotal = document.getElementById('modalTaskTotal');
+            const modalTaskCommission = document.getElementById('modalTaskCommission');
+            const modalTaskCreated = document.getElementById('modalTaskCreated');
+            const modalTaskCode = document.getElementById('modalTaskCode');
+            const closeTaskModal = document.getElementById('closeTaskModal');
+            const submitTaskBtn = document.getElementById('submitTaskBtn');
+
+            if (currentUser && profileHello) {
+                profileHello.textContent = 'Hi, ' + currentUser;
+            }
+
+            const tasks = [
+                { title: 'Special Wholesale OPP Listing', image: 'gadget.webp', amount: 1.5, commission: 0.05 },
+                { title: 'Premium Product Review', image: 'console.webp', amount: 1.5, commission: 0.05 },
+                { title: 'Fast Delivery Optimization', image: 'download.webp', amount: 1.5, commission: 0.05 },
+                { title: 'Catalog Quality Check', image: 'download (1).webp', amount: 1.5, commission: 0.05 },
+                { title: 'New Launch Campaign', image: 'OIP.webp', amount: 1.5, commission: 0.05 },
+                { title: 'Retail Conversion Audit', image: 'OIP (1).webp', amount: 1.5, commission: 0.05 },
+                { title: 'Product Optimization Task', image: 'OIP (2).webp', amount: 1.5, commission: 0.05 }
+            ];
+
+            let activeTask = null;
+
+            const getCompletedTaskCount = (username) => {
+                const wallet = getUserWallet(username);
+                return (wallet.deposits || []).filter(deposit => deposit.description && deposit.description.startsWith('Task reward')).length;
+            };
+
+            const updateTaskProgress = (username) => {
+                if (!taskProgressLabel || !username) return;
+                const completed = getCompletedTaskCount(username);
+                taskProgressLabel.textContent = `${completed} / 40`;
+            };
+
+            const openTaskModal = () => {
+                const currentUser = getCurrentUser();
+                if (!currentUser) return;
+
+                const wallet = getUserWallet(currentUser);
+
+                if (wallet.balance >= 80) {
+                    alert('Your wallet balance has reached $80.00. Please deposit or contact customer service.');
+                    return;
+                }
+
+                activeTask = tasks[Math.floor(Math.random() * tasks.length)];
+                modalTaskImage.src = `images/${activeTask.image}`;
+                modalTaskImage.alt = activeTask.title;
+                modalTaskTitle.textContent = activeTask.title;
+                modalTaskAmount.textContent = activeTask.amount.toFixed(2);
+                modalTaskTotal.textContent = activeTask.amount.toFixed(2);
+                modalTaskCommission.textContent = activeTask.commission.toFixed(2);
+                modalTaskCreated.textContent = new Date().toLocaleString('en-US', {
+                    month: 'short', day: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+                modalTaskCode.textContent = Math.random().toString(36).slice(2, 10).toUpperCase() + Math.random().toString(36).slice(2, 10).toUpperCase();
+                taskModal.classList.remove('hidden');
+            };
+
+            const closeModal = () => {
+                if (taskModal) taskModal.classList.add('hidden');
+                activeTask = null;
+            };
+
+            if (closeTaskModal) {
+                closeTaskModal.addEventListener('click', () => {
+                    closeModal();
+                    window.location.href = 'starting.html';
+                });
+            }
+
+            if (submitTaskBtn) {
+                submitTaskBtn.addEventListener('click', () => {
+                    const currentUser = getCurrentUser();
+                    if (!currentUser || !activeTask) {
+                        closeModal();
+                        return;
+                    }
+
+                    addTaskReward(currentUser, activeTask.amount, activeTask.title);
+                    closeModal();
+                    window.location.href = 'starting.html';
+                });
+            }
+
+            if (taskModal) {
+                taskModal.addEventListener('click', (event) => {
+                    if (event.target === taskModal) {
+                        closeModal();
+                    }
+                });
+            }
+
+            if (currentUser) {
+                updateTaskProgress(currentUser);
+                openTaskModal();
+            }
+        });
+    </script>
+</body>
+</html>

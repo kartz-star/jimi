@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGISTORE24 My Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+    <div class="profile-shell">
+        <header class="profile-header">
+            <a href="home.html" class="back-btn">← Back</a>
+            <h1>My Profile</h1>
+            <a href="home.html" class="profile-icon">🏠</a>
+        </header>
+
+        <div class="profile-card">
+            <div class="profile-top">
+                <div class="profile-avatar">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=God" alt="Profile Avatar" />
+                </div>
+                <div class="profile-info">
+                    <div class="name-badge">
+                        <h2 id="profileUsername">User</h2>
+                        <span class="vip-badge">VIP1</span>
+                    </div>
+                    <p class="invitation-code">User ID: <strong id="profileUserId">12345</strong></p>
+                </div>
+                <div class="badge-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polygon points="12 6 15 11 20 11 16 15 17 20 12 17 7 20 8 15 4 11 9 11"></polygon>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="profile-stats">
+                <div class="credit-score">
+                    <label>Credit Score</label>
+                    <div class="score-bar">
+                        <progress value="0" max="100"></progress>
+                        <span class="score-percent">0%</span>
+                    </div>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <p class="stat-label">Wallet Amount</p>
+                        <p class="stat-value" id="profileWalletAmount">0.00 USDT</p>
+                    </div>
+                    <div class="stat-item">
+                        <p class="stat-label">Commission</p>
+                        <p class="stat-value" id="profileCommission">0.00 USDT</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-sections">
+            <section class="profile-section">
+                <h3 class="section-title">My Details</h3>
+                <div class="menu-list">
+                    <a href="#" class="menu-item">
+                        <div class="menu-icon personal-icon">👤</div>
+                        <div class="menu-content">
+                            <p class="menu-label">Personal Information</p>
+                        </div>
+                        <span class="menu-arrow">›</span>
+                    </a>
+                    <a href="#" class="menu-item">
+                        <div class="menu-icon wallet-icon">🔗</div>
+                        <div class="menu-content">
+                            <p class="menu-label">Bind Wallet Address</p>
+                        </div>
+                        <span class="menu-arrow">›</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="profile-section">
+                <h3 class="section-title">My Financial</h3>
+                <div class="menu-list">
+                    <a href="deposit.html" class="menu-item">
+                        <div class="menu-icon deposit-icon">💰</div>
+                        <div class="menu-content">
+                            <p class="menu-label">Deposit</p>
+                        </div>
+                        <span class="menu-arrow">›</span>
+                    </a>
+                    <a href="withdraw.html" class="menu-item">
+                        <div class="menu-icon withdraw-icon">💸</div>
+                        <div class="menu-content">
+                            <p class="menu-label">Withdraw</p>
+                        </div>
+                        <span class="menu-arrow">›</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="profile-section">
+                <h3 class="section-title">More</h3>
+                <div class="menu-list">
+                    <a href="invitations.html" class="menu-item">
+                        <div class="menu-icon invite-icon">🔗</div>
+                        <div class="menu-content">
+                            <p class="menu-label">Invite Friends</p>
+                        </div>
+                        <span class="menu-arrow">›</span>
+                    </a>
+                    <a href="https://wa.me/256700234726" class="menu-item">
+                        <div class="menu-icon contact-icon">👥</div>
+                        <div class="menu-content">
+                            <p class="menu-label">Contact Us</p>
+                        </div>
+                        <span class="menu-arrow">›</span>
+                    </a>
+                    <a href="#" class="menu-item" data-logout>
+                        <div class="menu-icon logout-icon">🚪</div>
+                        <div class="menu-content">
+                            <p class="menu-label">Logout</p>
+                        </div>
+                        <span class="menu-arrow">›</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="starting.html" class="nav-link">Starting</a>
+        <a href="records.html" class="nav-link active">Records</a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="profile.js"></script>
+    <script>
+        // Protect this page
+        requireAuth();
+    </script>
+</body>
+</html>

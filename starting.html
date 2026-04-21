@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGISTORE24 Starting</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="starting.css">
+</head>
+<body>
+    <div class="starting-shell">
+        <header class="starting-header">
+            <div class="profile-card">
+                <div class="avatar">GD</div>
+                <div>
+                    <p class="profile-hello">Hi, God did</p>
+                    <p class="profile-subtitle">Welcome Back</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="profile.html" class="profile-icon">👤</a>
+                <span class="vip-pill">VIP I</span>
+            </div>
+        </header>
+
+        <section class="balance-panel">
+            <article class="balance-card balance-primary">
+                <div class="balance-icon">💼</div>
+                <div>
+                    <p class="balance-label">Wallet Balance</p>
+                    <p class="balance-value" id="walletBalance">0.00</p>
+                    <p class="balance-note">Profits will be added here</p>
+                </div>
+            </article>
+            <article class="balance-card balance-secondary">
+                <div class="balance-icon">⚡</div>
+                <div>
+                    <p class="balance-label">Today's Profit</p>
+                    <p class="balance-value" id="todayProfit">0.00</p>
+                    <p class="balance-note">Profits earned for the day</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="task-panel">
+            <div class="task-header">
+               <h2>Available Tasks</h2>
+               
+            </div>
+
+            <div class="task-grid" id="taskGrid">
+                <button class="task-card task-item">
+                    <img src="images/gadget.webp" alt="Gadget" class="task-icon" loading="lazy" decoding="async">
+                </button>
+                <button class="task-card task-item">
+                    <img src="images/console.webp" alt="Console" class="task-icon" loading="lazy" decoding="async">
+                </button>
+                <a href="task.html" id="startTask" class="task-card task-start">Start</a>
+
+                <button class="task-card task-item">
+                    <img src="images/download.webp" alt="Download" class="task-icon" loading="lazy" decoding="async">
+                </button>
+                <button class="task-card task-item">
+                    <img src="images/download (1).webp" alt="Download 2" class="task-icon" loading="lazy" decoding="async">
+                </button>
+                <button class="task-card task-item">
+                    <img src="images/OIP.webp" alt="OIP" class="task-icon">
+                </button>
+                <button class="task-card task-item">
+                    <img src="images/OIP (1).webp" alt="OIP 1" class="task-icon">
+                </button>
+                <button class="task-card task-item">
+                    <img src="images/OIP (2).webp" alt="OIP 2" class="task-icon">
+                </button>
+            </div>
+        </section>
+
+        <section class="notice-panel">
+            <h2>Notice</h2>
+            <p>Online Support Hours: 11:00 - 23:00</p>
+            <p class="notice-footer">Please contact online support or your assistance</p>
+        </section>
+
+        <section class="message-panel">
+            <h2>Admin Messages</h2>
+            <div id="adminMessages" class="message-list">
+                <p>No messages yet.</p>
+            </div>
+        </section>
+
+        <div id="taskModal" class="task-modal hidden">
+            <div class="task-modal-card">
+                <button id="closeTaskModal" class="modal-close">×</button>
+                <div class="task-card-preview">
+                    <img id="modalTaskImage" src="images/gadget.webp" alt="Task image">
+                    <div class="task-card-details">
+                        <h2 id="modalTaskTitle">Special Wholesale OPP...</h2>
+                        <p class="task-amount">USDT <span id="modalTaskAmount">25.00</span></p>
+                        <div class="task-rating">★★★★★</div>
+                    </div>
+                </div>
+                <div class="task-meta-row">
+                    <div>
+                        <p>Total Amount</p>
+                        <strong>USDT <span id="modalTaskTotal">25.00</span></strong>
+                    </div>
+                    <div>
+                        <p>Commission</p>
+                        <strong>USDT <span id="modalTaskCommission">0.12</span></strong>
+                    </div>
+                </div>
+                <div class="task-meta-row">
+                    <div>
+                        <p>Created At</p>
+                        <strong id="modalTaskCreated">Apr 17, 2026, 01:21 PM</strong>
+                    </div>
+                    <div>
+                        <p>Task Code</p>
+                        <strong id="modalTaskCode">B1A04831957F30406918</strong>
+                    </div>
+                </div>
+                <button id="submitTaskBtn" class="modal-submit-btn">Submit</button>
+            </div>
+        </div>
+
+        <div id="bonusModal" class="task-modal hidden">
+            <div class="task-modal-card">
+                <div class="bonus-content">
+                    <h2>🎉 Congratulations!</h2>
+                    <p>You've completed 50 tasks!</p>
+                    <div class="bonus-reward">
+                        <p class="bonus-label">Bonus Reward:</p>
+                        <p class="bonus-amount">$50</p>
+                    </div>
+                    <p class="bonus-description">Claim your bonus and continue earning!</p>
+                    <button id="claimBonusBtn" class="modal-submit-btn">Claim Bonus</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="starting.html" class="nav-link active">Starting</a>
+        <a href="tasks.html" class="nav-link">Tasks</a>
+        <a href="records.html" class="nav-link">Records</a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script>
+        // Protect this page
+        requireAuth();
+
+        // Load user balance on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = getCurrentUser();
+            const startButton = document.querySelector('.task-start');
+
+            if (currentUser) {
+                const wallet = getUserWallet(currentUser);
+
+                // Add previous day's profits to balance if it's a new day
+                const today = new Date().toDateString();
+                const lastLoginDate = localStorage.getItem(`lastLogin_${currentUser}`);
+                if (lastLoginDate && lastLoginDate !== today) {
+                    const yesterday = new Date();
+                    yesterday.setDate(yesterday.getDate() - 1);
+                    const yesterdayString = yesterday.toDateString();
+                    const yesterdayProfit = getUserProfitForDate(currentUser, yesterdayString);
+                    if (yesterdayProfit > 0) {
+                        wallet.balance += yesterdayProfit;
+                        updateUserWallet(currentUser, wallet);
+                    }
+                }
+                localStorage.setItem(`lastLogin_${currentUser}`, today);
+
+                document.getElementById('walletBalance').textContent = wallet.balance.toFixed(2);
+                document.getElementById('todayProfit').textContent = getUserTotalProfit(currentUser).toFixed(2);
+                updateTaskProgress(currentUser);
+
+                // Update start button link based on balance
+                if (startButton) {
+                    if (wallet.balance >= 50) {
+                        startButton.href = 'modal.html';
+                    } else {
+                        startButton.href = 'task.html';
+                    }
+                }
+
+                if (wallet.balance >= 80) {
+                    const messages = getUserMessages(currentUser);
+                    const existing = messages.find(msg => msg.message.includes('Your account balance has reached $80.00'));
+                    if (!existing) {
+                        addUserMessage(currentUser, 'Your account balance has reached $80.00. Please deposit or contact customer service for assistance.', 'system');
+                    }
+                }
+
+                // Update greeting with username
+                const profileHello = document.querySelector('.profile-hello');
+                if (profileHello) {
+                    profileHello.textContent = 'Hi, ' + currentUser;
+                }
+
+                const adminMessagesDiv = document.getElementById('adminMessages');
+                if (adminMessagesDiv) {
+                    const messages = getUserMessages(currentUser);
+                    if (messages.length === 0) {
+                        adminMessagesDiv.innerHTML = '<p>No messages yet.</p>';
+                    } else {
+                        adminMessagesDiv.innerHTML = messages.map(msg => `
+                            <div class="message-card ${msg.read ? 'read' : 'unread'}">
+                                <p class="message-meta"><strong>${msg.sender}</strong> • ${new Date(msg.date).toLocaleString()}</p>
+                                <p>${msg.message}</p>
+                            </div>
+                        `).join('');
+                        markUserMessagesRead(currentUser);
+                    }
+                }
+            }
+
+            const taskModal = document.getElementById('taskModal');
+            const modalTaskImage = document.getElementById('modalTaskImage');
+            const modalTaskTitle = document.getElementById('modalTaskTitle');
+            const modalTaskAmount = document.getElementById('modalTaskAmount');
+            const modalTaskTotal = document.getElementById('modalTaskTotal');
+            const modalTaskCommission = document.getElementById('modalTaskCommission');
+            const modalTaskCreated = document.getElementById('modalTaskCreated');
+            const modalTaskCode = document.getElementById('modalTaskCode');
+            const closeTaskModal = document.getElementById('closeTaskModal');
+            const submitTaskBtn = document.getElementById('submitTaskBtn');
+
+            const tasks = [
+                { title: 'Special Wholesale OPP Listing', image: 'gadget.webp', amount: 1, commission: 0.01 },
+                { title: 'Premium Product Review', image: 'console.webp', amount: 1, commission: 0.01 },
+                { title: 'Fast Delivery Optimization', image: 'download.webp', amount: 1, commission: 0.01 },
+                { title: 'Catalog Quality Check', image: 'download (1).webp', amount: 1, commission: 0.01 },
+                { title: 'New Launch Campaign', image: 'OIP.webp', amount: 1, commission: 0.01 },
+                { title: 'Retail Conversion Audit', image: 'OIP (1).webp', amount: 1, commission: 0.01 },
+                { title: 'Product Optimization Task', image: 'OIP (2).webp', amount: 1, commission: 0.01 }
+            ];
+
+            let activeTask = null;
+            const taskProgressLabel = document.querySelector('.task-progress');
+
+            const getCompletedTaskCount = (username) => {
+                const wallet = getUserWallet(username);
+                return (wallet.deposits || []).filter(deposit => deposit.description && deposit.description.startsWith('Task reward')).length;
+            };
+
+            const updateTaskProgress = (username) => {
+                if (!taskProgressLabel || !username) return;
+                const completed = getCompletedTaskCount(username);
+                taskProgressLabel.textContent = `${completed} / 40`;
+            };
+
+            const openTaskModal = () => {
+                const currentUser = getCurrentUser();
+                if (!currentUser) return;
+
+                // Check if user has unclaimed bonus
+                const completedTasks = getCompletedTaskCount(currentUser);
+                if (completedTasks >= 50 && !hasClaimedBonus(currentUser)) {
+                    // Show bonus modal instead
+                    const bonusModal = document.getElementById('bonusModal');
+                    bonusModal.classList.remove('hidden');
+                    return;
+                }
+
+                activeTask = tasks[Math.floor(Math.random() * tasks.length)];
+                modalTaskImage.src = `images/${activeTask.image}`;
+                modalTaskImage.alt = activeTask.title;
+                modalTaskTitle.textContent = activeTask.title;
+                modalTaskAmount.textContent = activeTask.amount.toFixed(2);
+                modalTaskTotal.textContent = activeTask.amount.toFixed(2);
+                modalTaskCommission.textContent = activeTask.commission.toFixed(2);
+                modalTaskCreated.textContent = new Date().toLocaleString('en-US', {
+                    month: 'short', day: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+                modalTaskCode.textContent = Math.random().toString(36).slice(2, 10).toUpperCase() + Math.random().toString(36).slice(2, 10).toUpperCase();
+                taskModal.classList.remove('hidden');
+            };
+
+            const closeModal = () => {
+                if (taskModal) taskModal.classList.add('hidden');
+                activeTask = null;
+            };
+
+            if (startButton) {
+                startButton.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openTaskModal();
+                });
+            }
+
+            if (closeTaskModal) {
+                closeTaskModal.addEventListener('click', closeModal);
+            }
+
+            if (submitTaskBtn) {
+                submitTaskBtn.addEventListener('click', () => {
+                    const currentUser = getCurrentUser();
+                    if (!currentUser || !activeTask) {
+                        closeModal();
+                        return;
+                    }
+
+                    addTaskReward(currentUser, activeTask.amount, activeTask.title);
+                    const wallet = getUserWallet(currentUser);
+                    document.getElementById('walletBalance').textContent = wallet.balance.toFixed(2);
+                    document.getElementById('todayProfit').textContent = getUserTotalProfit(currentUser).toFixed(2);
+                    updateTaskProgress(currentUser);
+
+                    // Get completed task count
+                    const completedTasks = getCompletedTaskCount(currentUser);
+
+                    // Check if 50 tasks completed
+                    if (completedTasks === 50 && !hasClaimedBonus(currentUser)) {
+                        // Show bonus modal instead of closing
+                        taskModal.classList.add('hidden');
+                        const bonusModal = document.getElementById('bonusModal');
+                        bonusModal.classList.remove('hidden');
+                        return;
+                    }
+
+                    // Update start button link based on new balance
+                    if (startButton) {
+                        if (wallet.balance >= 50) {
+                            startButton.href = 'modal.html';
+                        } else {
+                            startButton.href = 'task.html';
+                        }
+                    }
+
+                    if (wallet.balance >= 80) {
+                        const messages = getUserMessages(currentUser);
+                        const existing = messages.find(msg => msg.message.includes('Your account balance has reached $80.00'));
+                        if (!existing) {
+                            addUserMessage(currentUser, 'Your account balance has reached $80.00. Please deposit or contact customer service for assistance.', 'system');
+                        }
+                    }
+                    closeModal();
+                });
+            }
+
+            // Handle bonus modal
+            const bonusModal = document.getElementById('bonusModal');
+            const claimBonusBtn = document.getElementById('claimBonusBtn');
+
+            if (claimBonusBtn) {
+                claimBonusBtn.addEventListener('click', () => {
+                    const currentUser = getCurrentUser();
+                    if (!currentUser) return;
+
+                    // Add $50 bonus to wallet
+                    const wallet = getUserWallet(currentUser);
+                    wallet.balance += 50;
+                    updateUserWallet(currentUser, wallet);
+
+                    // Mark bonus as claimed
+                    setUserBonusClaimed(currentUser);
+
+                    // Update UI
+                    document.getElementById('walletBalance').textContent = wallet.balance.toFixed(2);
+
+                    // Close bonus modal
+                    bonusModal.classList.add('hidden');
+
+                    // Update start button link based on new balance
+                    if (startButton) {
+                        if (wallet.balance >= 50) {
+                            startButton.href = 'modal.html';
+                        } else {
+                            startButton.href = 'task.html';
+                        }
+                    }
+                });
+            }
+
+            if (taskModal) {
+                taskModal.addEventListener('click', (event) => {
+                    if (event.target === taskModal) {
+                        closeModal();
+                    }
+                });
+            }
+
+            if (window.location.hash === '#startTask') {
+                openTaskModal();
+            }
+
+            const taskGrid = document.getElementById('taskGrid');
+            const taskImages = [
+                'gadget.webp',
+                'console.webp',
+                'download.webp',
+                'download (1).webp',
+                'OIP.webp',
+                'OIP (1).webp',
+                'OIP (2).webp'
+            ];
+
+            const toLabel = (filename) => {
+                return filename
+                    .replace(/\.[^.]+$/, '')
+                    .replace(/\s*\(\d+\)/g, '')
+                    .replace(/[-_]/g, ' ')
+                    .trim();
+            };
+
+            const rotatingButtons = taskGrid
+                ? Array.from(taskGrid.querySelectorAll('.task-item'))
+                : [];
+
+            let currentTaskIndex = 0;
+
+            const updateTaskCards = () => {
+                rotatingButtons.forEach((button, index) => {
+                    const imageIndex = (currentTaskIndex + index) % taskImages.length;
+                    const fileName = taskImages[imageIndex];
+                    const img = button.querySelector('img');
+
+                    if (img) {
+                        img.src = `images/${fileName}`;
+                        img.alt = toLabel(fileName);
+                    } else {
+                        button.innerHTML = `
+                            <img src="images/${fileName}" alt="${toLabel(fileName)}" class="task-icon">
+                        `;
+                    }
+                });
+            };
+
+            if (taskGrid && rotatingButtons.length > 0) {
+                updateTaskCards();
+                setInterval(() => {
+                    currentTaskIndex = (currentTaskIndex + 1) % taskImages.length;
+                    updateTaskCards();
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

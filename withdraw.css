@@ -1,0 +1,425 @@
+/* Withdraw Page Specific Styles */
+:root {
+    --page-bg: #eef3ff;
+    --surface: #ffffff;
+    --accent-purple: #6366f1;
+    --accent-blue: #4f46e5;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --border: rgba(15, 23, 42, 0.08);
+}
+
+body {
+    margin: 0;
+    background: radial-gradient(circle at top, rgba(99, 102, 241, 0.18), transparent 28%),
+                linear-gradient(180deg, #eef3ff 0%, #f8fbfc 100%);
+}
+
+.withdraw-shell {
+    width: min(100%, 375px);
+    margin: 0 auto;
+    padding-bottom: 100px;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    position: relative;
+    z-index: 10;
+}
+
+.back-btn {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.back-btn:active {
+    opacity: 0.7;
+}
+
+.header-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    margin: 0 20px;
+}
+
+.header-title .brand-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.header-title span {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Tabs Container */
+.tabs-container {
+    display: flex;
+    gap: 0;
+    padding: 0 16px;
+    margin-top: 16px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px 0;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: #999;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+    color: #667eea;
+    border-bottom-color: #667eea;
+}
+
+/* Account Card */
+.account-card {
+    position: relative;
+    margin: 0 16px 32px;
+    padding: 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    overflow: hidden;
+}
+
+.account-card::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 0;
+}
+
+.card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.card-label {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card-amount {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+}
+
+.card-amount span {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.card-note {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Task Completion Status */
+.task-status {
+    margin: 0 16px 32px;
+    padding: 0;
+}
+
+.task-status label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+.status-container {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    gap: 12px;
+    align-items: center;
+}
+
+.status-value {
+    font-size: 12px;
+    font-weight: 600;
+    color: #667eea;
+    text-align: center;
+}
+
+.status-bar {
+    width: 100%;
+    height: 6px;
+    appearance: none;
+    border: none;
+    border-radius: 3px;
+    background: #e5e5e5;
+}
+
+.status-bar::-webkit-progress-bar {
+    background: #e5e5e5;
+    border-radius: 3px;
+}
+
+.status-bar::-webkit-progress-value {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 3px;
+}
+
+.status-bar::-moz-progress-bar {
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 3px;
+}
+
+/* Form Styles */
+.form-container {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23667eea' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+    cursor: pointer;
+}
+
+.helper-text {
+    font-size: 12px;
+    color: #999;
+    margin: 0;
+    margin-top: 4px;
+}
+
+/* Address Input Wrapper */
+.address-input-wrapper {
+    display: flex;
+    gap: 8px;
+}
+
+.address-input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+.address-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.saved-address-btn {
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.saved-address-btn:active {
+    transform: scale(0.98);
+}
+
+.input-with-button {
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    gap: 8px;
+}
+
+.input-with-button input {
+    grid-column: 1;
+    width: 100%;
+}
+
+.quick-btn {
+    grid-column: 2;
+    padding: 12px;
+    background: #f5f5f5;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quick-btn:active {
+    background: #efefef;
+    transform: scale(0.98);
+}
+
+/* Submit Button */
+.submit-btn {
+    padding: 14px;
+    margin-top: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: min(100%, 420px);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 10px 0;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(18px);
+}
+
+
+.nav-link {
+    flex: 1;
+    text-align: center;
+    padding: 12px 10px;
+    border-radius: 18px;
+    color: #374151;
+    text-decoration: none;
+    font-weight: 700;
+    background: #f8fafc;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-link.active,
+.nav-link:hover {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
+/* Responsive Design */
+@media (max-width: 375px) {
+    .page-header {
+        padding: 12px;
+    }
+
+    .header-title {
+        margin: 0 10px;
+    }
+
+    .header-title span {
+        font-size: 12px;
+    }
+
+    .account-card {
+        margin: 0 12px 24px;
+        padding: 20px;
+    }
+
+    .card-amount {
+        font-size: 24px;
+    }
+
+    .form-container {
+        padding: 0 12px;
+        gap: 16px;
+    }
+
+    .input-with-button {
+        grid-template-columns: 1fr 90px;
+    }
+
+    .quick-btn {
+        font-size: 11px;
+        padding: 10px;
+    }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGISTORE24 Invitation Codes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="invitations.css">
+</head>
+<body>
+    <div class="invitations-shell">
+        <header class="invitations-header">
+            <a href="home.html" class="back-btn">← Home</a>
+            <h1>Invitations</h1>
+            <a href="profile.html" class="profile-icon">👤</a>
+        </header>
+
+        <div class="invitations-content">
+            <section class="invite-generator">
+                <h2>Generate Invitation Code</h2>
+                <p class="section-description">Create a shareable invitation code for others to join. Each code grants new users $65 starting balance.</p>
+                
+                <div class="user-info">
+                    <p>Your Username: <strong id="currentUsername">Loading...</strong></p>
+                </div>
+
+                <button id="generateCodeBtn" class="action-btn primary">
+                    🔗 Generate New Code
+                </button>
+
+                <div id="generatedCodeSection" style="display: none;" class="code-display">
+                    <p class="code-label">Your Invitation Code:</p>
+                    <div class="code-box">
+                        <input id="generatedCodeInput" type="text" readonly class="code-input">
+                        <button id="copyCodeBtn" class="copy-btn">📋 Copy</button>
+                    </div>
+                    <p class="code-note">Share this code with friends. They can use it to join with $65 bonus!</p>
+                </div>
+            </section>
+
+            <section class="my-codes">
+                <h2>Your Invitation Codes</h2>
+                <div id="codesListContainer" class="codes-list">
+                    <p class="loading">Loading your codes...</p>
+                </div>
+            </section>
+
+            <section class="how-it-works">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Generate Code</h3>
+                            <p>Click "Generate New Code" to create a unique invitation code</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Share Code</h3>
+                            <p>Share the code with your friends via any platform</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Friends Join</h3>
+                            <p>Friends enter your code on the login page to get $65 bonus</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Track Usage</h3>
+                            <p>See how many people used your codes and when</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="starting.html" class="nav-link">Starting</a>
+        <a href="records.html" class="nav-link">Records</a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="invitations.js"></script>
+    <script>
+        // Protect this page
+        requireAuth();
+    </script>
+</body>
+</html>

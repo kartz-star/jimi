@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGISTORE24 Activity</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="events.css">
+</head>
+<body>
+    <div class="events-shell">
+        <header class="events-header-banner">
+            <h1>Activity</h1>
+            <p>Stay updated with notifications and platform events</p>
+        </header>
+
+        <div class="tabs-section">
+            <div class="tabs-nav">
+                <button class="tab-btn active" data-tab="events">📢 Events</button>
+                <button class="tab-btn" data-tab="notifications">🔔 Notifications</button>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <p class="stat-label">Active Events</p>
+                <strong class="stat-number">10</strong>
+            </div>
+            <div class="stat-card">
+                <p class="stat-label">Notifications</p>
+                <strong class="stat-number">10</strong>
+            </div>
+        </div>
+
+        <section id="eventsTab" class="tab-content active">
+            <div class="events-container">
+                <!-- Featured Events -->
+                <div class="section-header">
+                    <h2>Featured Events</h2>
+                    <button class="section-btn">Near</button>
+                </div>
+
+                <div class="event-card featured">
+                    <div class="event-icon vip-upgrade">👑</div>
+                    <div class="event-info">
+                        <h3>VIP Upgrade Week</h3>
+                        <p class="event-date">📅 Dec 25, 2025 - Dec 31, 2025</p>
+                        <span class="event-badge active">ACTIVE</span>
+                    </div>
+                    <p class="event-description">Celebrate our VIP Upgrade Week. Monday's VIP Upgrade Week. Upgrade your VIP level at a reduced cost and unlock higher commissions, faster withdrawals, and exclusive optimization.</p>
+                    <ul class="event-benefits">
+                        <li>Bonus applies once per account</li>
+                        <li>VIP upgrade must be completed during the event period</li>
+                        <li>Bonus is credited instantly after upgrade confirmation</li>
+                    </ul>
+                    <button class="event-action-btn">💰 Get 5% Bonus on VIP Upgrade + Priority Processing</button>
+                </div>
+
+                <div class="event-card featured">
+                    <div class="event-icon year-end">🚀</div>
+                    <div class="event-info">
+                        <h3>Year-End Optimization Boost</h3>
+                        <p class="event-date">📅 Dec 20, 2025 - Dec 31, 2025</p>
+                        <span class="event-badge active">ACTIVE</span>
+                    </div>
+                    <p class="event-description">As the year closes, enjoy optimization rewards across all your active orders. This event is designed to help active users maximize returns before year end.</p>
+                    <button class="event-action-btn">📊 Higher Optimization Returns Until Year End</button>
+                </div>
+
+                <!-- Ongoing Events -->
+                <div class="section-header">
+                    <h2>Ongoing Events</h2>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-icon daily">📱</div>
+                    <div class="event-info">
+                        <h3>Daily Product Optimization</h3>
+                        <p class="event-date">📅 Jan 01, 2025 - Dec 31, 2025</p>
+                        <span class="event-badge active">ACTIVE</span>
+                    </div>
+                    <p class="event-description">Optimize assigned products daily and earn commissions based on your VIP level. Available every day for active users.</p>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-icon xmas">🎄</div>
+                    <div class="event-info">
+                        <h3>Happy Xmas</h3>
+                        <p class="event-date">📅 Dec 25, 2025 - Jan 01, 2026</p>
+                        <span class="event-badge active">ACTIVE</span>
+                    </div>
+                    <p class="event-description">We wish you a joyful and happy Xmas. We hope to see our valued users and of course a wonderful New Year filled with love, good health and financial stability.</p>
+                    <button class="event-action-btn">🎁 20</button>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-icon referral">👥</div>
+                    <div class="event-info">
+                        <h3>Referral Earnings Program</h3>
+                        <p class="event-date">📅 Jan 01, 2025</p>
+                        <span class="event-badge active">ACTIVE</span>
+                    </div>
+                    <p class="event-description">Earn rewards by inviting new users to the platform. Receive a percentage of profits generated during their trading period.</p>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-icon loyalty">💎</div>
+                    <div class="event-info">
+                        <h3>VIP Loyalty Rewards</h3>
+                        <p class="event-date">📅 Jan 01, 2025</p>
+                        <span class="event-badge active">ACTIVE</span>
+                    </div>
+                    <p class="event-description">Active VIP users receive periodic loyalty rewards based on account activity and transaction volume.</p>
+                    <button class="event-action-btn">🏆 Loyalty rewards for active VIP members</button>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-icon performance">📈</div>
+                    <div class="event-info">
+                        <h3>Weekly Performance Review</h3>
+                        <p class="event-date">📅 Every Week</p>
+                        <span class="event-badge active">ACTIVE</span>
+                    </div>
+                    <p class="event-description">Weekly system reviews ensure fair task distribution and performance accuracy across all accounts.</p>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="section-header">
+                    <h2>Upcoming Events</h2>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-icon bonus">🎉</div>
+                    <div class="event-info">
+                        <h3>New Year VIP Bonus Event</h3>
+                        <p class="event-date">📅 Jan 01, 2026 - Jan 07, 2026</p>
+                        <span class="event-badge upcoming">UPCOMING</span>
+                    </div>
+                    <p class="event-description">Kick off the new year with exclusive VIP bonuses and enhanced earning opportunities.</p>
+                    <button class="event-action-btn">🎊 New Year VIP Bonuses Incoming</button>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-icon challenge">⚡</div>
+                    <div class="event-info">
+                        <h3>January Optimization Challenge</h3>
+                        <p class="event-date">📅 Jan 10, 2026 - Jan 31, 2026</p>
+                        <span class="event-badge upcoming">UPCOMING</span>
+                    </div>
+                    <p class="event-description">Complete all assigned optimizations during the challenge period to unlock additional bonuses.</p>
+                    <button class="event-action-btn">✅ Complete Tasks & Earn Extra Rewards</button>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-icon feature">🚀</div>
+                    <div class="event-info">
+                        <h3>Platform Feature Launch</h3>
+                        <p class="event-date">📅 Feb 2026 - Feb 15, 2026</p>
+                        <span class="event-badge upcoming">UPCOMING</span>
+                    </div>
+                    <p class="event-description">Announcing exciting new platform features coming soon. Stay tuned for more information.</p>
+                    <button class="event-action-btn">🔔 New Features Coming Soon</button>
+                </div>
+
+                <!-- Recent/Completed Events -->
+                <div class="section-header">
+                    <h2>Recent Events</h2>
+                </div>
+
+                <div class="event-card">
+                    <div class="event-icon recent">🎊</div>
+                    <div class="event-info">
+                        <h3>November VIP Appreciation</h3>
+                        <p class="event-date">📅 Nov 20, 2025 - Dec 1, 2025</p>
+                        <span class="event-badge completed">COMPLETED</span>
+                    </div>
+                    <p class="event-description">Thank you to all our VIP members who actively participated during the November VIP Appreciation period. Exclusive bonuses were distributed during this appreciation event.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="notificationsTab" class="tab-content" style="display: none;">
+            <div class="notifications-placeholder">
+                <p>No new notifications at this time.</p>
+            </div>
+        </section>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="starting.html" class="nav-link">Starting</a>
+        <a href="records.html" class="nav-link">Records</a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="events.js"></script>
+    <script>
+        // Protect this page
+        requireAuth();
+    </script>
+</body>
+</html>

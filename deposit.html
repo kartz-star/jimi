@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIGISTORE24 Deposit</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="deposit.css">
+</head>
+<body>
+    <div class="deposit-shell">
+        <header class="page-header">
+            <a href="home.html" class="back-btn">← Home</a>
+            <div class="header-title">
+                <div class="brand-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <span>DIGISTORE24</span>
+            </div>
+            <a href="profile.html" class="profile-icon">👤</a>
+        </header>
+
+        <div class="tabs-container">
+            <button class="tab-btn active" data-tab="deposit">Deposit</button>
+            <button class="tab-btn" data-tab="history">History</button>
+        </div>
+
+        <div class="tab-content">
+            <section class="deposit-form" id="depositTab">
+                <div class="account-card">
+                    <div class="card-content">
+                        <p class="card-label">Account Amount</p>
+                        <p class="card-amount" id="userBalance">0.00 <span>USDT</span></p>
+                        <p class="card-note">You will receive your deposit within an hour</p>
+                    </div>
+                    <div class="card-decoration"></div>
+                </div>
+
+                <form id="depositForm" class="form-container">
+                    <div class="form-group">
+                        <label>Deposit Amount</label>
+                        <div class="input-with-button">
+                            <input id="depositAmount" type="number" placeholder="Enter amount" required>
+                            <button type="button" class="quick-btn">Min 100</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Transaction Password</label>
+                        <input id="depositPassword" type="password" placeholder="••••••" required>
+                    </div>
+
+                    <button type="button" class="submit-btn" onclick="window.location.href='https://wa.me/256700234726'">Submit</button>
+                </form>
+            </section>
+
+            <section id="historyTab" style="display: none;">
+                <div id="depositHistory" class="transaction-list">
+                    <p style="text-align: center; padding: 20px; color: #999;">No deposit history yet. Make your first deposit!</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <a href="home.html" class="nav-link">Home</a>
+        <a href="starting.html" class="nav-link">Starting</a>
+        <a href="records.html" class="nav-link">Records</a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script src="deposit.js"></script>
+    <script>
+        // Protect this page
+        requireAuth();
+    </script>
+</body>
+</html>

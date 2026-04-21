@@ -1,0 +1,212 @@
+:root {
+    --page-bg: #eef3ff;
+    --surface: #ffffff;
+    --surface-soft: #f8fbff;
+    --surface-strong: #4f46e5;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --accent-green: #22c55e;
+    --accent-pink: #ec4899;
+    --accent-blue: #6366f1;
+    --border: rgba(15, 23, 42, 0.1);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, rgba(99, 102, 241, 0.18), transparent 29%),
+                linear-gradient(180deg, #eef3ff 0%, #f4f7ff 100%);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.admin-shell {
+    width: min(100%, 800px);
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.admin-header h1 {
+    margin: 0;
+}
+
+.logout-btn {
+    padding: 8px 16px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.admin-content {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 2fr 1fr;
+}
+
+.user-list {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 22px 40px rgba(15, 23, 42, 0.08);
+}
+
+.user-list h2 {
+    margin-top: 0;
+}
+
+.user-item {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+}
+
+.user-item:last-child {
+    border-bottom: none;
+}
+
+.user-item h3 {
+    margin: 0 0 8px;
+}
+
+.user-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.user-actions input {
+    width: 100px;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.user-actions button {
+    padding: 6px 12px;
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.admin-actions {
+    background: var(--surface);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 22px 40px rgba(15, 23, 42, 0.08);
+}
+
+.search-bar {
+    margin-bottom: 16px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.status-summary {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.status-badge {
+    display: inline-flex;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+}
+
+.status-badge.online {
+    background: #22c55e;
+}
+
+.status-badge.offline {
+    background: #6b7280;
+}
+
+.action-section textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.admin-actions h2 {
+    margin-top: 0;
+}
+
+.action-section {
+    margin-top: 16px;
+}
+
+.action-section h3 {
+    margin-bottom: 8px;
+}
+
+.action-section select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.action-section button {
+    padding: 8px 16px;
+    background: var(--accent-green);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.input-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+.input-field span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.input-field input {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .admin-content {
+        grid-template-columns: 1fr;
+    }
+}

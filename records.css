@@ -1,0 +1,135 @@
+.records-shell {
+    width: min(100%, 375px);
+    margin: 0 auto;
+    padding: 0 0 100px;
+    min-height: 100vh;
+    background: transparent;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.records-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 24px;
+    margin-bottom: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.records-header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--accent-blue);
+}
+
+.records-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.summary-card {
+    
+    border-radius: 24px;
+    padding: 18px 16px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    text-align: left;
+}
+
+.summary-card p {
+    margin: 0 0 10px;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.summary-card strong {
+    font-size: 1.2rem;
+    color: #111827;
+}
+
+.records-list-items {
+    display: grid;
+    gap: 16px;
+}
+
+.record-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 18px 20px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.record-info {
+    display: grid;
+    gap: 8px;
+}
+
+.record-type {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.record-type.deposit {
+    background: rgba(34, 197, 94, 0.12);
+    color: #16a34a;
+}
+
+.record-type.withdrawal {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+
+.record-meta {
+    color: #6b7280;
+    font-size: 0.92rem;
+}
+
+.record-amount {
+    font-size: 1rem;
+    font-weight: 700;
+    min-width: 90px;
+    text-align: right;
+}
+
+.record-amount.deposit {
+    color: #16a34a;
+}
+
+.record-amount.withdrawal {
+    color: #dc2626;
+}
+
+.records-note {
+    margin: 0;
+    color: #6b7280;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.records-empty {
+    padding: 28px 18px;
+    background: rgba(15, 23, 42, 0.03);
+    border-radius: 24px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 1rem;
+}
+
+@media (max-width: 420px) {
+    .records-summary {
+        grid-template-columns: 1fr;
+    }
+}
